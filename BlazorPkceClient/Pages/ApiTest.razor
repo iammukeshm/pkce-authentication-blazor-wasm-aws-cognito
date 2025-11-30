@@ -1,0 +1,22 @@
+@page "/api-test"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@inject HttpClient Http
+
+<h3>Protected API call</h3>
+
+<button class="btn btn-primary" @onclick="CallApi">Call API</button>
+
+@if (!string.IsNullOrEmpty(Result))
+{
+    <pre>@Result</pre>
+}
+
+@code {
+    private string? Result;
+
+    private async Task CallApi()
+    {
+        Result = await Http.GetStringAsync("https://localhost:5001/weather");
+    }
+}

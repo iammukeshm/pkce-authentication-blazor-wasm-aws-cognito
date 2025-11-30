@@ -1,0 +1,6 @@
+@BlazorPkceApi_HostAddress = http://localhost:5001
+
+GET {{BlazorPkceApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

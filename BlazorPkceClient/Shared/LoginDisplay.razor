@@ -1,0 +1,26 @@
+@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<AuthorizeView>
+    <Authorized>
+        <span class="me-2">Hello, @context.User.FindFirst("email")?.Value </span>
+        <a @onclick="LogoutAsync" class="btn btn-link px-2">Log out</a>
+    </Authorized>
+    <NotAuthorized>
+        <a href="authentication/login" class="btn btn-link px-2">Log in</a>
+    </NotAuthorized>
+</AuthorizeView>
+
+
+@code {
+    async Task LogoutAsync()
+    {
+        var clientId = "51cj6cht0ufd71m24dq7jvqs95";
+        var redirectUrl = "https://localhost:5003/";
+        var authority = "https://demo-blazor.auth.us-east-1.amazoncognito.com";
+        var logoutUrl = $"{authority}/logout?client_id={clientId}&logout_uri={redirectUrl}";
+        await JS.InvokeVoidAsync("authHelper.clearBlazorAuth");
+        Navigation.NavigateToLogout(logoutUrl);
+    }
+}
